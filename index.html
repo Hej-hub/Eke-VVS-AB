@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eke VVS AB – Rör, Värme & Sanitet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --steel: #1a2533;
+      --steel-mid: #243044;
+      --steel-light: #2e3d54;
+      --orange: #e8600a;
+      --orange-light: #ff7a20;
+      --cream: #f5f0e8;
+      --white: #ffffff;
+      --gray: #8a9ab0;
+      --border: rgba(255,255,255,0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--steel);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ───── NAV ───── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw;
+      height: 72px;
+      background: rgba(26,37,51,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1.9rem;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--orange); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gray);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--orange);
+      color: var(--white) !important;
+      padding: 0.55rem 1.4rem;
+      border-radius: 2px;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--orange-light) !important; color: var(--white) !important; }
+
+    /* ───── HERO ───── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding: 0 5vw;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        linear-gradient(135deg, rgba(26,37,51,0.97) 45%, rgba(36,48,68,0.85) 100%),
+        url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.025'%3E%3Cpath d='M50 50c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10s-10-4.477-10-10 4.477-10 10-10zM10 10c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10S0 25.523 0 20s4.477-10 10-10z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-accent {
+      position: absolute; right: -5vw; top: 0; bottom: 0; width: 52%;
+      background: linear-gradient(135deg, transparent 40%, rgba(232,96,10,0.06) 100%);
+      clip-path: polygon(18% 0%, 100% 0%, 100% 100%, 0% 100%);
+    }
+    .hero-pipe {
+      position: absolute;
+      right: 8vw; top: 50%; transform: translateY(-50%);
+      width: 38vw; max-width: 520px;
+      opacity: 0.08;
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 640px;
+      animation: fadeUp 0.9s ease both;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: rgba(232,96,10,0.15);
+      border: 1px solid rgba(232,96,10,0.4);
+      border-radius: 2px;
+      padding: 0.35rem 1rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--orange-light);
+      margin-bottom: 1.6rem;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--orange);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity:1; transform:scale(1); }
+      50% { opacity:0.5; transform:scale(1.4); }
+    }
+    h1 {
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(3.2rem, 7vw, 6rem);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      margin-bottom: 1.4rem;
+    }
+    h1 em {
+      display: block;
+      color: var(--orange);
+      font-style: normal;
+    }
+    .hero-desc {
+      font-size: 1.1rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.7);
+      max-width: 480px;
+      margin-bottom: 2.4rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--orange);
+      color: var(--white);
+      padding: 1rem 2.2rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--orange-light); transform: translateY(-2px); }
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.3);
+      color: var(--white);
+      padding: 1rem 2.2rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--orange); background: rgba(232,96,10,0.1); transform: translateY(-2px); }
+    .hero-stats {
+      display: flex; gap: 3rem; margin-top: 3.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .stat-num {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 2.4rem;
+      color: var(--orange);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 0.25rem;
+    }
+
+    /* ───── SECTION BASE ───── */
+    section { padding: 7rem 5vw; }
+    .section-tag {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 0.8rem;
+    }
+    h2 {
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      letter-spacing: 0.02em;
+      line-height: 1.0;
+      margin-bottom: 1.2rem;
+    }
+    .section-desc {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.6);
+      max-width: 520px;
+      line-height: 1.75;
+    }
+
+    /* ───── SERVICES ───── */
+    #tjanster { background: var(--steel-mid); }
+    .services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4rem; flex-wrap: wrap; gap: 1.5rem; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5px; }
+    .service-card {
+      background: var(--steel-light);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.25s;
+      cursor: default;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--orange);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .service-card:hover { background: #344968; }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon {
+      font-size: 2.2rem;
+      margin-bottom: 1.2rem;
+    }
+    .service-card h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+    .service-card p {
+      font-size: 0.92rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.7;
+    }
+
+    /* ───── WHY US ───── */
+    #varfor { background: var(--steel); }
+    .why-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+    .why-visual {
+      position: relative;
+      height: 460px;
+    }
+    .why-block {
+      position: absolute;
+      border-radius: 2px;
+      background: var(--steel-mid);
+      border: 1px solid var(--border);
+    }
+    .why-block.big { width: 72%; height: 72%; top: 0; right: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .why-block.small { width: 44%; height: 44%; bottom: 0; left: 0; background: var(--orange); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem; }
+    .why-block.big-inner {
+      font-size: 7rem;
+      color: rgba(255,255,255,0.05);
+      font-family: 'Bebas Neue', cursive;
+      letter-spacing: -0.02em;
+      user-select: none;
+    }
+    .why-block.small .big-num {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 3rem;
+      line-height: 1;
+      color: var(--white);
+    }
+    .why-block.small .small-text {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(255,255,255,0.8);
+      text-align: center;
+      padding: 0 1rem;
+    }
+    .check-list { list-style: none; margin-top: 2rem; display: flex; flex-direction: column; gap: 1.1rem; }
+    .check-list li {
+      display: flex; align-items: flex-start; gap: 1rem;
+      font-size: 0.97rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.6;
+    }
+    .check-list li::before {
+      content: '✓';
+      flex-shrink: 0;
+      width: 22px; height: 22px;
+      background: rgba(232,96,10,0.2);
+      border: 1px solid var(--orange);
+      border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem;
+      color: var(--orange);
+      margin-top: 1px;
+    }
+
+    /* ───── PROCESS ───── */
+    #process { background: var(--steel-mid); }
+    .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 4rem; position: relative; }
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 28px; left: 12.5%; right: 12.5%;
+      height: 1px;
+      background: linear-gradient(90deg, var(--orange), rgba(232,96,10,0.2));
+      z-index: 0;
+    }
+    .step {
+      padding: 0 1.5rem;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    .step-num {
+      width: 56px; height: 56px;
+      background: var(--orange);
+      border-radius: 2px;
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1.6rem;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.5rem;
+      position: relative;
+    }
+    .step:not(:first-child) .step-num { background: var(--steel-light); border: 1px solid var(--border); color: var(--gray); }
+    .step h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.6rem;
+    }
+    .step p { font-size: 0.86rem; color: rgba(255,255,255,0.5); line-height: 1.65; }
+
+    /* ───── CONTACT ───── */
+    #kontakt { background: var(--steel); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .contact-info { display: flex; flex-direction: column; gap: 2rem; margin-top: 2rem; }
+    .contact-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+    .contact-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: rgba(232,96,10,0.12);
+      border: 1px solid rgba(232,96,10,0.3);
+      border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .contact-item strong { display: block; font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray); margin-bottom: 0.2rem; }
+    .contact-item span { font-size: 0.98rem; color: rgba(255,255,255,0.85); }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: var(--steel-mid);
+      border: 1px solid var(--border);
+      color: var(--white);
+      padding: 0.85rem 1rem;
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.95rem;
+      border-radius: 2px;
+      outline: none;
+      transition: border-color 0.2s;
+      -webkit-appearance: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: var(--orange); }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-group select option { background: var(--steel-mid); }
+    .btn-submit {
+      background: var(--orange);
+      color: var(--white);
+      border: none;
+      padding: 1.05rem 2.5rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      align-self: flex-start;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-submit:hover { background: var(--orange-light); transform: translateY(-2px); }
+
+    /* ───── FOOTER ───── */
+    footer {
+      background: #111b27;
+      padding: 2.5rem 5vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    footer .foot-logo {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1.5rem;
+      letter-spacing: 0.05em;
+      color: var(--white);
+    }
+    footer .foot-logo span { color: var(--orange); }
+    footer p { font-size: 0.82rem; color: var(--gray); }
+
+    /* ───── ANIM ───── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ───── RESPONSIVE ───── */
+    @media (max-width: 900px) {
+      .why-inner { grid-template-columns: 1fr; }
+      .why-visual { display: none; }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      .process-steps::before { display: none; }
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero-stats { gap: 1.5rem; }
+      .process-steps { grid-template-columns: 1fr; }
+      .services-header { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Eke <span>VVS</span> AB</a>
+  <ul class="nav-links">
+    <li><a href="#tjanster">Tjänster</a></li>
+    <li><a href="#varfor">Om oss</a></li>
+    <li><a href="#process">Så jobbar vi</a></li>
+    <li><a href="#kontakt" class="nav-cta">Kontakta oss</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-accent"></div>
+  <!-- Pipe SVG decoration -->
+  <svg class="hero-pipe" viewBox="0 0 500 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="50" y="160" width="400" height="60" rx="8" fill="white"/>
+    <rect x="50" y="175" width="400" height="30" rx="4" fill="white" opacity="0.3"/>
+    <circle cx="80" cy="190" r="30" fill="white"/>
+    <circle cx="80" cy="190" r="20" fill="white" opacity="0.5"/>
+    <rect x="200" y="100" width="60" height="160" rx="8" fill="white"/>
+    <rect x="215" y="100" width="30" height="160" rx="4" fill="white" opacity="0.3"/>
+    <circle cx="230" cy="260" r="30" fill="white"/>
+    <rect x="300" y="60" width="60" height="100" rx="8" fill="white"/>
+    <path d="M 420 160 Q 450 160 450 130 L 450 80 Q 450 50 420 50 L 360 50 Q 330 50 330 80 L 330 100" stroke="white" stroke-width="30" fill="none" stroke-linecap="round"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-badge">Certifierad VVS-entreprenör</div>
+    <h1>
+      Trygg VVS<br>
+      <em>för hem &<br>företag</em>
+    </h1>
+    <p class="hero-desc">Eke VVS AB levererar professionella rör-, värme- och sanitetslösningar med hantverksskicklighet du kan lita på. Vi jobbar snabbt, noggrant och alltid med din trygghet i fokus.</p>
+    <div class="hero-btns">
+      <a href="#kontakt" class="btn-primary">Begär offert</a>
+      <a href="#tjanster" class="btn-outline">Våra tjänster</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">20+</div>
+        <div class="stat-label">Års erfarenhet</div>
+      </div>
+      <div>
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Genomförda projekt</div>
+      </div>
+      <div>
+        <div class="stat-num">24h</div>
+        <div class="stat-label">Jourservice</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="tjanster">
+  <div class="services-header reveal">
+    <div>
+      <div class="section-tag">Vad vi gör</div>
+      <h2>Våra tjänster</h2>
+    </div>
+    <p class="section-desc">Från nyinstallation till akut reparation – vi hanterar allt inom VVS med precision och kvalitet.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">🔧</div>
+      <h3>Rörinstallation</h3>
+      <p>Installation och byte av rörsystem i vatten, avlopp och gas. Vi arbetar med moderna material för lång livslängd och minimalt underhåll.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🌡️</div>
+      <h3>Värmesystem</h3>
+      <p>Installation av värmepumpar, golvvärme och radiatorsystem. Vi hjälper dig hitta den energieffektivaste lösningen för din fastighet.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🚿</div>
+      <h3>Badrum & Sanitet</h3>
+      <p>Totalrenovering av badrum och installation av toaletter, duschar och badkar. Snyggt hantverk med garanterat hållbara resultat.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🔥</div>
+      <h3>Varmvatten & Panna</h3>
+      <p>Service, byte och nyinstallation av varmvattenberedare och värmepannor. Snabb responstid för att minimera stillestånd.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🚨</div>
+      <h3>Jour & Akut</h3>
+      <p>Vattenskadestopp, rörbrott och akuta problem – vi finns tillgängliga dygnet runt, årets alla dagar för snabb hjälp på plats.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🏢</div>
+      <h3>Kommersiella projekt</h3>
+      <p>VVS för kontor, restauranger, fastighetsbolag och industrier. Vi hanterar hela projektet från ritning till färdigt system.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="varfor">
+  <div class="why-inner">
+    <div class="why-visual reveal">
+      <div class="why-block big"><div class="why-block big-inner">VVS</div></div>
+      <div class="why-block small">
+        <div class="big-num">100%</div>
+        <div class="small-text">Nöjda kunder</div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="section-tag">Varför välja oss</div>
+      <h2>Kvalitet du<br>kan räkna på</h2>
+      <p class="section-desc">Vi är ett lokalt, familjeägt VVS-företag som sätter kundens trygghet i centrum. Varje uppdrag utförs med stolthet och noggrannhet.</p>
+      <ul class="check-list">
+        <li>Certifierade och erfarna hantverkare med dokumenterad kompetens</li>
+        <li>Transparenta priser – vi lämnar alltid fast offert innan start</li>
+        <li>Miljöcertifierade arbetsmetoder och materialval</li>
+        <li>5 års garanti på utfört arbete och installerade produkter</li>
+        <li>Anslutna till Hantverkarformuläret – trygg affärsrelation</li>
+        <li>Snabb responstid och flexibla tider som passar dig</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div style="text-align:center;" class="reveal">
+    <div class="section-tag">Hur det fungerar</div>
+    <h2>Så jobbar vi</h2>
+    <p class="section-desc" style="margin:0 auto;">En enkel och smidig process från första kontakt till avslutat projekt.</p>
+  </div>
+  <div class="process-steps">
+    <div class="step reveal">
+      <div class="step-num">1</div>
+      <h4>Kontakt</h4>
+      <p>Ring oss eller fyll i formuläret. Vi svarar snabbt och bokar in ett besök utan kostnad.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">2</div>
+      <h4>Besiktning</h4>
+      <p>Vi bedömer behovet på plats och tar fram en tydlig offert utan dolda avgifter.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">3</div>
+      <h4>Utförande</h4>
+      <p>Våra hantverkare utför arbetet noggrant och håller dig uppdaterad under hela processen.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">4</div>
+      <h4>Godkännande</h4>
+      <p>Vi går igenom allt med dig innan vi lämnar. Du betalar inte förrän du är 100% nöjd.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="kontakt">
+  <div class="contact-grid">
+    <div class="reveal">
+      <div class="section-tag">Kontakta oss</div>
+      <h2>Redo att<br>komma igång?</h2>
+      <p class="section-desc">Fyll i formuläret så återkommer vi inom en arbetsdag. Brådskande ärende? Ring oss direkt.</p>
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <strong>Telefon</strong>
+            <span>08-123 45 67</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div>
+            <strong>E-post</strong>
+            <span>info@ekevvs.se</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <strong>Adress</strong>
+            <span>Exempelgatan 12, 123 45 Stockholm</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <strong>Öppettider</strong>
+            <span>Mån–Fre 07:00–17:00 · Jour dygnet runt</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Förnamn</label>
+            <input type="text" placeholder="Anna" />
+          </div>
+          <div class="form-group">
+            <label>Efternamn</label>
+            <input type="text" placeholder="Andersson" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Telefon</label>
+            <input type="tel" placeholder="070-000 00 00" />
+          </div>
+          <div class="form-group">
+            <label>E-post</label>
+            <input type="email" placeholder="anna@exempel.se" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Tjänst</label>
+          <select>
+            <option value="">Välj tjänst...</option>
+            <option>Rörinstallation</option>
+            <option>Värmesystem</option>
+            <option>Badrum & Sanitet</option>
+            <option>Varmvatten & Panna</option>
+            <option>Jour & Akut</option>
+            <option>Kommersiellt projekt</option>
+            <option>Annat</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Beskriv ditt ärende</label>
+          <textarea placeholder="Berätta kort om vad du behöver hjälp med..."></textarea>
+        </div>
+        <button class="btn-submit" type="button">Skicka förfrågan →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">Eke <span>VVS</span> AB</div>
+  <p>© 2025 Eke VVS AB · Org.nr 556XXX-XXXX · Alla rättigheter förbehållna</p>
+  <p style="color: #e8600a; font-size:0.82rem;">Certifierad VVS-entrepreneur</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Form submit mock
+  document.querySelector('.btn-submit').addEventListener('click', function() {
+    this.textContent = '✓ Tack! Vi återkommer snart.';
+    this.style.background = '#2a6e3f';
+    this.disabled = true;
+  });
+</script>
+</body>
+</html>
